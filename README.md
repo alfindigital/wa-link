@@ -12,6 +12,7 @@ Ketik nomor WhatsApp dan pesan pembuka, lalu salin link `wa.me` atau unduh QR co
 - **Nomor apa saja jadi benar.** `0812...`, `812...`, `62812...`, dan `+62 812...` semuanya diubah ke format `wa.me/62812...`. Nomor yang terlalu pendek atau terlalu panjang langsung diberi tahu.
 - **Pesan pembuka** sampai 1.000 karakter, ikut tertulis di link.
 - **QR code** siap unduh untuk dicetak.
+- **Asal pelanggan** bisa ditambahkan ke awal pesan. Pilih Instagram, TikTok, Facebook, atau Brosur, lalu buat link dan QR untuk tiap sumber. Pelanggan bisa mengubah label sebelum mengirim. Aplikasi tidak menghitung klik.
 - **Template pesan** untuk kalimat yang sering dipakai.
 - **Riwayat** sampai 100 link, bisa diberi label, dihapus dengan geser, dan diekspor ke JSON atau CSV.
 - **Draf tersimpan otomatis**, jadi isian tidak hilang saat tab tertutup.

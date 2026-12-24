@@ -284,6 +284,19 @@ export function WaGenerator({ initialMessage }: { initialMessage?: string } = {}
     resizeTextarea();
   }, [message]);
 
+  const sources = ["Instagram", "TikTok", "Facebook", "Brosur"];
+  const activeSource = sources.find(
+    (source) =>
+      message.startsWith("[" + source + "]") &&
+      (message.length === source.length + 2 || /\s/.test(message[source.length + 2])),
+  );
+  const body = activeSource ? message.slice(activeSource.length + 3) : message;
+
+  // Never leave a previous link or QR visible after the draft changes.
+  useEffect(() => {
+    setResult(null);
+  }, [phone, message]);
+
   const charsLeft = MAX_MESSAGE - message.length;
   const phoneState = getPhoneValidationState(phone);
   const phoneDisplay = formatPhoneDisplay(phone);
@@ -462,6 +475,7 @@ export function WaGenerator({ initialMessage }: { initialMessage?: string } = {}
                 <div className="relative flex-1">
                   <Input
                     id="phone"
+                    disabled={!hydrated}
                     inputMode="tel"
                     autoComplete="tel"
                     placeholder="81234567890"
@@ -566,6 +580,7 @@ export function WaGenerator({ initialMessage }: { initialMessage?: string } = {}
                 <Textarea
                   ref={messageRef}
                   id="message"
+                  disabled={!hydrated}
                   placeholder="Halo, saya mau tanya soal produknya"
                   value={message}
                   onChange={(e) => {
@@ -717,6 +732,36 @@ export function WaGenerator({ initialMessage }: { initialMessage?: string } = {}
                   </Popover>
                 </div>
               </div>
+              <fieldset className="space-y-1.5">
+                <legend className="text-sm font-semibold">Asal pelanggan (opsional)</legend>
+                <div className="flex flex-wrap gap-1.5">
+                  {sources.map((source) => {
+                    const selected = activeSource === source;
+                    const next = selected ? body : "[" + source + "] " + body;
+                    return (
+                      <Button
+                        key={source}
+                        type="button"
+                        size="sm"
+                        variant={selected ? "default" : "outline"}
+                        aria-pressed={selected}
+                        disabled={!hydrated || next.length > MAX_MESSAGE}
+                        onClick={() => {
+                          setMessage(next);
+                          cursorPosRef.current = next.length;
+                        }}
+                      >
+                        {source}
+                      </Button>
+                    );
+                  })}
+                </div>
+                <p className="text-xs text-muted-foreground">
+                  {sources.some((source) => body.length + source.length + 3 > MAX_MESSAGE)
+                    ? "Pendekkan pesan agar label muat."
+                    : "Label muncul di awal pesan dan bisa dihapus pelanggan. Klik lagi untuk melepasnya."}
+                </p>
+              </fieldset>
               {(phoneState === "valid" || message.trim().length > 0) && (
                 <ChatPreview phone={phone} message={message} />
               )}
